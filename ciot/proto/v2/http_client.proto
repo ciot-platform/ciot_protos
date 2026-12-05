@@ -55,12 +55,18 @@ message HttpClientCfg {
   HttpClientMethod method = 2;           // HTTP method to use.
   HttpClientTransportType transport = 3; // Transport type for the HTTP request.
   uint32 timeout = 4;                    // Timeout for the HTTP request.
+  string content_type = 5;               // Default Content-Type for request bodies.
 }
 
 // Message representing HTTP client status.
 message HttpClientStatus {
   HttpClientState state = 1; // State of the HTTP client.
-  uint32 error = 2;           // Error code, if any.
+  uint32 error = 2;          // Error code, if any.
+  uint32 http_status = 3;    // HTTP response status code; zero when no response exists.
+  uint32 response_size = 4;  // Number of response body bytes retained.
+  uint32 expected_size = 5;  // Advertised response body size; zero when unknown.
+  bool truncated = 6;        // Whether the response exceeded configured capacity.
+  bool complete = 7;         // Whether the HTTP response completed successfully.
 }
 
 // Message representing data to be sent by the HTTP client.
