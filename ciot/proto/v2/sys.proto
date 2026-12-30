@@ -62,6 +62,8 @@ message SysInfo {
   string hw_name = 2;       // Hardware name.
   SysHw hw_type = 3;        // Hardware type.
   SysFeatures features = 4; // System features.
+  string build_id = 5;      // Build that produced the running firmware. Empty when the build did not set it.
+  bytes device_id = 6;      // Factory identifier of the chip. Empty when the platform has none.
 }
 
 // Message representing system status.
